@@ -1,0 +1,15 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: Barmate-seat
+  kafka:
+      producer:
+        topic: orders.created
+        bootstrap-servers: localhost:30092,localhost:30093,localhost:30094
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        properties:
+          schema.registry.url: "http://localhost:8081"
+

@@ -1,0 +1,13 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: Barmate-seat
+  kafka:
+      producer:
+        topic: orders.created
+        bootstrap-servers: kafka-broker-0:29092,kafka-broker-1:29093,kafka-broker-2:29094
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
