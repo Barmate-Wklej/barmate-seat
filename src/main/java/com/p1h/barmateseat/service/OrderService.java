@@ -2,7 +2,8 @@ package com.p1h.barmateseat.service;
 
 import com.p1h.barmateseat.dto.OrderRequest;
 import com.p1h.barmateseat.event.OrderEventProducer;
-import com.p1h.barmateseat.model.Order;
+import com.p1h.barmateseat.mappers.OrderMapper;
+import com.p1h.barmateseat.model.OrderDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,16 +13,11 @@ public class OrderService {
 
     private final OrderEventProducer eventProducer;
 
-    public Order createOrder(OrderRequest request) {
-        var order = Order.builder()
-                .seatId(request.getSeatId())
-                .userName(request.getUserName())
-                .items(request.getItems())
-                .build();
+    public OrderDto createOrderAvro(OrderRequest request) {
+        var order = OrderMapper.orderRequestToAvroOrder(request);
 
-        eventProducer.sendOrderCreateEvent(order);
+        eventProducer.sendOrderCreateEventAvro(order);
 
-        return order;
+        return OrderMapper.avroOrderToOrderDto(order);
     }
-
 }

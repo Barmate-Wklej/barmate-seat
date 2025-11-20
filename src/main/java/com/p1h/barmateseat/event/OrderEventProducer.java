@@ -1,7 +1,6 @@
 package com.p1h.barmateseat.event;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.p1h.barmateseat.model.Order;
+import com.p1h.barmate.Order;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.producer.ProducerRecord;
@@ -13,17 +12,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Slf4j
 public class OrderEventProducer {
-    private final KafkaTemplate<String, String> kafkaTemplate;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final KafkaTemplate<String, Order> kafkaTemplateAvro;
     @Value("${spring.kafka.producer.topic}")
     private String TOPIC;
 
-    public void sendOrderCreateEvent(Order order) {
+    public void sendOrderCreateEventAvro(Order order) {
         try {
-            var payload = objectMapper.writeValueAsString(order);
-            var record = new ProducerRecord<>(TOPIC, order.getOrderId(), payload);
-            kafkaTemplate.send(record);
-            log.info("Sent order to Kafka: " + payload);
+            var record = new ProducerRecord<>(TOPIC, order.getOrderId(), order);
+            kafkaTemplateAvro.send(record);
+            log.info("Sent order to Kafka: " + order);
         } catch (Exception e) {
             throw new RuntimeException("Failed to send Kafka message", e);
         }
