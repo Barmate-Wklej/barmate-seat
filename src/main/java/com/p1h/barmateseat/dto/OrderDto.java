@@ -1,5 +1,6 @@
-package com.p1h.barmateseat.model;
+package com.p1h.barmateseat.dto;
 
+import com.p1h.barmateseat.model.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

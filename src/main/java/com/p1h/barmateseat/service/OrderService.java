@@ -1,9 +1,10 @@
 package com.p1h.barmateseat.service;
 
+import com.p1h.barmateseat.dto.OrderCancelDto;
 import com.p1h.barmateseat.dto.OrderRequest;
 import com.p1h.barmateseat.event.OrderEventProducer;
 import com.p1h.barmateseat.mappers.OrderMapper;
-import com.p1h.barmateseat.model.OrderDto;
+import com.p1h.barmateseat.dto.OrderDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,5 +20,13 @@ public class OrderService {
         eventProducer.sendOrderCreateEventAvro(order);
 
         return OrderMapper.avroOrderToOrderDto(order);
+    }
+
+    public OrderCancelDto cancelOrderAvro(OrderCancelDto orderCancelDto) {
+        var orderCancel = OrderMapper.orderCancelDtoToOrderCancel(orderCancelDto);
+
+        eventProducer.sendOrderCancelEventAvro(orderCancel);
+
+        return orderCancelDto;
     }
 }

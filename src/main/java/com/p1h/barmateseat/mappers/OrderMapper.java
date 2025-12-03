@@ -1,8 +1,10 @@
 package com.p1h.barmateseat.mappers;
 
 import com.p1h.barmate.Order;
+import com.p1h.barmate.OrderCancel;
+import com.p1h.barmateseat.dto.OrderCancelDto;
 import com.p1h.barmateseat.dto.OrderRequest;
-import com.p1h.barmateseat.model.OrderDto;
+import com.p1h.barmateseat.dto.OrderDto;
 import com.p1h.barmateseat.model.OrderStatus;
 
 import java.time.LocalDateTime;
@@ -34,4 +36,10 @@ public class OrderMapper {
                 .build();
     }
 
+    public static OrderCancel orderCancelDtoToOrderCancel(OrderCancelDto orderCancelDto) {
+        return OrderCancel.newBuilder()
+                .setOrderId(orderCancelDto.getOrderId())
+                .setSeatId(orderCancelDto.getSeatId())
+                .build();
+    }
 }
