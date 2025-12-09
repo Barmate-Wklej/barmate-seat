@@ -8,6 +8,7 @@ spring:
       producer:
         topic: orders.created
         topic-cancel: orders.cancel
+        topic-tip: orders.tip
         bootstrap-servers: localhost:30092,localhost:30093,localhost:30094
         key-serializer: org.apache.kafka.common.serialization.StringSerializer
         value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer

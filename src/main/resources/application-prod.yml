@@ -8,6 +8,7 @@ spring:
       producer:
         topic: orders.created
         topic-cancel: orders.cancel
+        topic-tip: orders.tip
         bootstrap-servers: kafka-broker-0:29092,kafka-broker-1:29093,kafka-broker-2:29094
         key-serializer: org.apache.kafka.common.serialization.StringSerializer
         value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
