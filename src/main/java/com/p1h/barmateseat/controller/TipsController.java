@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/tips")
+@RequestMapping("/api/seat/tips")
 public class TipsController {
     private final OrderEventProducer eventProducer;
 
